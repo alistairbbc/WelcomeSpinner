@@ -1,0 +1,78 @@
+export interface HelpActions {
+  spin(): void
+  toggleHistory(): void
+  openSettings(): void
+  toggleSound(): void
+  toggleFullscreen(): void
+}
+
+export const HELP_HIDE_MS = 4000
+
+/** Fading help panel with clickable buttons. Also hides the mouse cursor after inactivity. */
+export class HelpOverlay {
+  private hideTimer: number | undefined
+  private cursorTimer: number | undefined
+
+  constructor(private readonly root: HTMLElement, actions: HelpActions) {
+    root.innerHTML = `
+      <div class="help-panel">
+        <div class="help-keys">
+          <span><kbd>Space</kbd> <kbd>Enter</kbd> fire / click wheel: spin (hold to spin harder)</span>
+          <span><kbd>H</kbd> history</span>
+          <span><kbd>S</kbd> settings</span>
+          <span><kbd>U</kbd> sound</span>
+          <span><kbd>F</kbd> full screen</span>
+        </div>
+        <div class="help-buttons">
+          <button data-act="spin">Spin</button>
+          <button data-act="history" class="secondary">History</button>
+          <button data-act="settings" class="secondary">Settings</button>
+          <button data-act="sound" class="secondary">Sound: off</button>
+          <button data-act="fullscreen" class="secondary">Full screen</button>
+        </div>
+      </div>`
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button')
+      if (!btn) return
+      btn.blur()
+      const act = btn.dataset.act
+      if (act === 'spin') actions.spin()
+      else if (act === 'history') actions.toggleHistory()
+      else if (act === 'settings') actions.openSettings()
+      else if (act === 'sound') actions.toggleSound()
+      else if (act === 'fullscreen') actions.toggleFullscreen()
+    })
+  }
+
+  setFullscreenLabel(on: boolean): void {
+    const b = this.root.querySelector<HTMLButtonElement>('[data-act=fullscreen]')
+    if (b) b.textContent = on ? 'Exit full screen' : 'Full screen'
+  }
+
+  setSoundLabel(on: boolean): void {
+    const b = this.root.querySelector<HTMLButtonElement>('[data-act=sound]')
+    if (b) b.textContent = `Sound: ${on ? 'on' : 'off'}`
+  }
+
+  /** Fade in and restart the 4 second idle timer. */
+  show(): void {
+    this.root.classList.add('visible')
+    window.clearTimeout(this.hideTimer)
+    this.hideTimer = window.setTimeout(() => this.hide(), HELP_HIDE_MS)
+  }
+
+  hide(): void {
+    this.root.classList.remove('visible')
+  }
+
+  get visible(): boolean {
+    return this.root.classList.contains('visible')
+  }
+
+  /** Call on mouse movement: shows the cursor, hides it again after 4 s without movement. */
+  pointerActivity(): void {
+    document.body.classList.remove('hide-cursor')
+    window.clearTimeout(this.cursorTimer)
+    this.cursorTimer = window.setTimeout(() => document.body.classList.add('hide-cursor'), HELP_HIDE_MS)
+  }
+}

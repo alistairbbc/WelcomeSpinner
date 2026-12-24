@@ -1,0 +1,232 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the Vite and TypeScript project with Vitest and fast-check": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859490
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130863844
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130971914
+      }
+    ],
+    "1.2 Define shared types in `src/core/types.ts`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859551
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130975689
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130992234
+      }
+    ],
+    "2.1 Implement `core/settings.ts` with `DEFAULT_PRIZES`, `validatePrize`, `validateSettings`, `serialize` and `deserialize`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859572
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130996564
+      }
+    ],
+    "2.4 Implement `SettingsStore` wrapper over `localStorage`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859594
+      }
+    ],
+    "3.1 Implement `core/colors.ts` with `resolveColors` and `contrastText`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859618
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130998923
+      }
+    ],
+    "4.1 Implement `segmentCounts` and `buildLayout` in `core/layout.ts`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859637
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798131001637
+      }
+    ],
+    "5. Checkpoint: run tests for settings, colours and layout": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859659
+      }
+    ],
+    "6.1 Implement `core/wheelMath.ts`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859686
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798131004295
+      }
+    ],
+    "6.4 Implement `core/spinPlan.ts`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859710
+      }
+    ],
+    "7.1 Implement `core/phase.ts` (`SpinnerState`)": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859731
+      }
+    ],
+    "7.6 Implement `core/history.ts` (`addWin`)": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859749
+      },
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798131005711
+      }
+    ],
+    "8. Checkpoint: run all core tests": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859769
+      }
+    ],
+    "9.1 Implement `ui/CanvasRenderer`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859790
+      }
+    ],
+    "9.2 Implement zoom transform and winner text for Reveal and ZoomOut": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859807
+      }
+    ],
+    "9.3 Implement `ui/Confetti`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859824
+      }
+    ],
+    "10.1 Implement `ui/HelpOverlay`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859844
+      }
+    ],
+    "10.2 Implement `ui/HistoryPanel`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859872
+      }
+    ],
+    "10.3 Implement `ui/SettingsDialog`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859891
+      }
+    ],
+    "11.1 Implement `input/InputRouter` and `input/GamepadPoller`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859908
+      }
+    ],
+    "11.3 Implement `SpinnerController` and the frame loop in `main.ts`": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859925
+      }
+    ],
+    "12. Checkpoint: run all tests and try the app in the browser": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859942
+      }
+    ],
+    "13.1 Add `.github/workflows/pages.yml` to build and deploy `dist/` to GitHub Pages": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859960
+      }
+    ],
+    "13.2 Add the Tauri v2 project in `src-tauri/` with `frontendDist: \"../dist\"` and a fullscreen window": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859981
+      }
+    ],
+    "13.4 Add a README with run, build, Pages and Tauri instructions and the control list": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130859998
+      }
+    ],
+    "14. Final checkpoint": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130860018
+      }
+    ],
+    "1. Scaffold the project": [
+      {
+        "executionId": "f6c6b9da-8d09-4808-b3c0-81a00d9d3cb4",
+        "chatSessionId": "sess_62372ac7-1b21-43e0-a7f4-3926753ac71f",
+        "timestamp": 1798130992262
+      }
+    ]
+  }
+}
