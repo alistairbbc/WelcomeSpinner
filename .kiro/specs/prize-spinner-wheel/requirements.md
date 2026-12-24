@@ -155,12 +155,12 @@ The Prize Spinner is a digital replacement for the physical prize wheel used at 
 
 1. WHEN the user presses any key that is not a Spin Button, the History Button or the Settings Shortcut, THE Spinner SHALL fade in the Help Overlay.
 2. WHEN the mouse pointer moves, THE Spinner SHALL fade in the Help Overlay.
-3. WHEN 4 seconds pass with no key press or mouse movement, THE Spinner SHALL fade out the Help Overlay.
+3. WHEN 3 seconds pass with no key press or mouse movement, THE Spinner SHALL fade out the Help Overlay.
 4. THE Help Overlay SHALL list the key and joystick controls and show buttons for Spin, History and Settings.
 5. WHEN the user clicks a button in the Help Overlay, THE Spinner SHALL perform the same action as the matching physical control.
 6. WHEN the user presses the mouse on the Wheel while the Phase is Idle, THE Spinner SHALL treat it as a press of the Spin Button.
 7. WHEN the user releases the mouse, THE Spinner SHALL treat it as a release of the Spin Button.
-8. WHILE the mouse pointer has not moved for 4 seconds, THE Spinner SHALL hide the mouse cursor.
+8. WHILE the mouse pointer has not moved for 3 seconds, THE Spinner SHALL hide the mouse cursor.
 
 ### Requirement 10: Persistence and robustness
 

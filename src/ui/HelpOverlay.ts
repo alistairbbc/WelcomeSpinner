@@ -6,7 +6,7 @@ export interface HelpActions {
   toggleFullscreen(): void
 }
 
-export const HELP_HIDE_MS = 4000
+export const HELP_HIDE_MS = 3000
 
 /** Fading help panel with clickable buttons. Also hides the mouse cursor after inactivity. */
 export class HelpOverlay {
