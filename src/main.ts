@@ -105,6 +105,7 @@ const help = new HelpOverlay(el('help'), {
 })
 help.setSoundLabel(sound.enabled)
 
+let ignoreMoveUntil = 0
 const blocked = (): boolean => dialog.isOpen
 new InputRouter(
   canvas,
@@ -116,11 +117,17 @@ new InputRouter(
     toggleSound,
     toggleFullscreen,
     backgroundClick: () => {
-      if (helpAllowed()) help.toggle()
+      if (!helpAllowed()) return
+      if (help.visible) ignoreMoveUntil = performance.now() + 1500
+      help.toggle()
     },
     escape: () => historyPanel.hide(),
     showHelp,
-    pointerMoved: () => help.pointerActivity(),
+    pointerMoved: () => {
+      help.pointerActivity()
+      // Right after a click hid the help, small mouse movements must not bring it back.
+      if (performance.now() > ignoreMoveUntil) showHelp()
+    },
   },
   blocked,
   // While zoomed in on a win, a click anywhere starts the next spin.

@@ -28,10 +28,10 @@ export const MAX_MULTIPLIER = 1000
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/
 
 export const DEFAULT_PRIZES: Prize[] = [
-  { id: 'default-1', name: 'Grand Prize', multiplier: 1 },
-  { id: 'default-2', name: 'Prize 1', multiplier: 3 },
-  { id: 'default-3', name: 'Prize 2', multiplier: 3 },
-  { id: 'default-4', name: 'Prize 3', multiplier: 3 },
+  { id: 'default-1', name: 'Grand Prize 🏆', multiplier: 1 },
+  { id: 'default-2', name: 'Prize 1 🎁', multiplier: 3 },
+  { id: 'default-3', name: 'Prize 2 🎉', multiplier: 3 },
+  { id: 'default-4', name: 'Prize 3 ⭐', multiplier: 3 },
 ]
 
 function isRecord(v: unknown): v is Record<string, unknown> {

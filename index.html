@@ -14,7 +14,8 @@
       .overlay { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center;
         justify-content: center; padding: 0 16px 12px; box-sizing: border-box;
         pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
-      .overlay.visible { opacity: 1; pointer-events: auto; }
+      .overlay.visible { opacity: 1; }
+      .overlay.visible .help-panel { pointer-events: auto; }
       .help-panel { background: rgba(10, 14, 30, 0.88); border: 1px solid rgba(255,255,255,0.2);
         border-radius: 14px; padding: 10px 20px; font-size: 16px; line-height: 1.4;
         display: flex; align-items: center; justify-content: center; gap: 12px 28px; flex-wrap: wrap; }

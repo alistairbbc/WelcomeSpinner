@@ -107,7 +107,6 @@ export class InputRouter {
 
   private readonly onPointerMove = (): void => {
     this.actions.pointerMoved()
-    this.actions.showHelp()
   }
 
   private readonly releaseAll = (): void => {
