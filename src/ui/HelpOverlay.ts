@@ -11,7 +11,6 @@ export const HELP_HIDE_MS = 3000
 /** Fading help panel with clickable buttons. Also hides the mouse cursor after inactivity. */
 export class HelpOverlay {
   private hideTimer: number | undefined
-  private pinned = false
   private cursorTimer: number | undefined
 
   constructor(private readonly root: HTMLElement, actions: HelpActions) {
@@ -36,6 +35,7 @@ export class HelpOverlay {
       const btn = (e.target as HTMLElement).closest('button')
       if (!btn) return
       btn.blur()
+      this.show() // keep the help up a little longer after using a button
       const act = btn.dataset.act
       if (act === 'spin') actions.spin()
       else if (act === 'history') actions.toggleHistory()
@@ -58,29 +58,19 @@ export class HelpOverlay {
   /** Fade in and restart the 4 second idle timer. */
   show(): void {
     this.root.classList.add('visible')
-    if (this.pinned) return
     window.clearTimeout(this.hideTimer)
     this.hideTimer = window.setTimeout(() => this.hide(), HELP_HIDE_MS)
   }
 
   hide(): void {
-    this.pinned = false
     window.clearTimeout(this.hideTimer)
     this.root.classList.remove('visible')
   }
 
-  /**
-   * For mouse and touch use: a tap on the background shows the help and keeps it up,
-   * a tap while it is fading pins it, and a tap while it is pinned hides it.
-   */
-  togglePinned(): void {
-    if (this.pinned) {
-      this.hide()
-      return
-    }
-    this.pinned = true
-    window.clearTimeout(this.hideTimer)
-    this.root.classList.add('visible')
+  /** For mouse and touch use: a tap on the background shows the help (it times out) or hides it. */
+  toggle(): void {
+    if (this.visible) this.hide()
+    else this.show()
   }
 
   get visible(): boolean {

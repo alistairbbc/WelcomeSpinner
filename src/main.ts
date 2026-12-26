@@ -111,7 +111,7 @@ new InputRouter(
     toggleSound,
     toggleFullscreen,
     backgroundClick: () => {
-      if (helpAllowed()) help.togglePinned()
+      if (helpAllowed()) help.toggle()
     },
     escape: () => historyPanel.hide(),
     showHelp,
