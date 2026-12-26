@@ -44,6 +44,11 @@ function rebuild(list: Prize[]): void {
   colors = resolveColors(prizes)
   names = new Map(prizes.map((p) => [p.id, p.name]))
   state.segmentCount = layout.length
+  // Each Prize's Segments share its multiplier equally, so odds match the settings exactly.
+  const counts = new Map<string, number>()
+  for (const seg of layout) counts.set(seg.prizeId, (counts.get(seg.prizeId) ?? 0) + 1)
+  const mult = new Map(prizes.map((p) => [p.id, p.multiplier]))
+  state.segmentWeights = layout.map((seg) => (mult.get(seg.prizeId) ?? 1) / (counts.get(seg.prizeId) ?? 1))
 }
 rebuild(prizes)
 

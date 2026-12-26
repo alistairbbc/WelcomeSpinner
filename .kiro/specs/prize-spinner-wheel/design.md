@@ -241,11 +241,11 @@ Stored under the key `welcome-spinner/v1`. Prize ids are generated with `crypto.
 
 **Validates: Requirements 3.6**
 
-### Property 9: Winning probability is proportional to Segment count
+### Property 9: Winning probability equals the multiplier share
 
-*For any* Segment count `n` and any Segment index `i`, the set of wheel angles in `[0, 2π)` for which `segmentAtPointer` returns `i` has measure `2π / n`. Hence, for a uniformly distributed final angle, the win probability of a Prize equals its Segment count divided by `n`.
+*For any* valid Prize list, the winning Segment is drawn with weight `multiplier / segmentCount` per Segment of each Prize, so the probability of a Prize winning equals its multiplier divided by the sum of all multipliers. The planned final angle always places the Pointer inside the chosen Segment.
 
-**Validates: Requirements 3.8**
+**Validates: Requirements 3.8, 6.5**
 
 ### Property 10: Hold clamping and peak speed
 

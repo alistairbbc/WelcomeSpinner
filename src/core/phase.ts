@@ -1,5 +1,6 @@
 import type { Phase } from './types'
 import { clampHold, coastSpeed, coastTheta, makePlan, peakSpeedFor, MAX_HOLD_SEC, MIN_HOLD_SEC, type SpinPlan } from './spinPlan'
+import { secureRandom } from './random'
 import { segmentAtPointer } from './wheelMath'
 
 export const IDLE_SPEED = 0.1
@@ -37,7 +38,27 @@ export class SpinnerState {
   private startSpeed = 0
   private released = false
 
+  /**
+   * Relative chance of each Segment winning (one entry per Segment). Set so a Prize's
+   * Segments together carry exactly its multiplier. Empty means all equal.
+   */
+  segmentWeights: number[] = []
+
   constructor(public segmentCount: number) {}
+
+  /** Picks the winning Segment index with probability proportional to its weight. */
+  private pickSegment(rng: () => number): number {
+    const n = this.segmentCount
+    const w = this.segmentWeights
+    if (w.length !== n) return Math.min(n - 1, Math.floor(rng() * n))
+    const total = w.reduce((a, b) => a + b, 0)
+    let x = rng() * total
+    for (let i = 0; i < n; i++) {
+      x -= w[i]
+      if (x < 0) return i
+    }
+    return n - 1
+  }
 
   /** Zoom amount in [0, 1]: 0 shows the full wheel, 1 the winning Segment. */
   get zoom(): number {
@@ -78,14 +99,14 @@ export class SpinnerState {
   }
 
   private startCoast(): void {
-    this.plan = makePlan(this.holdSec, this.theta, this.segmentCount, this.rng, this.speed)
+    this.plan = makePlan(this.holdSec, this.theta, this.segmentCount, this.rng, this.speed, this.pickSegment(this.rng))
     this.phase = 'Coast'
     this.phaseTime = 0
   }
 
-  private rng: () => number = Math.random
+  private rng: () => number = secureRandom
 
-  update(dt: number, rng: () => number = Math.random): StateEvents {
+  update(dt: number, rng: () => number = secureRandom): StateEvents {
     this.rng = rng
     const events: StateEvents = {}
     if (!(dt > 0)) return events

@@ -16,19 +16,12 @@ export class HelpOverlay {
   constructor(private readonly root: HTMLElement, actions: HelpActions) {
     root.innerHTML = `
       <div class="help-panel">
-        <div class="help-keys">
-          <span><kbd>Space</kbd> <kbd>Enter</kbd> fire / click wheel: spin (hold to spin harder)</span>
-          <span><kbd>H</kbd> history</span>
-          <span><kbd>S</kbd> settings</span>
-          <span><kbd>U</kbd> sound</span>
-          <span><kbd>F</kbd> full screen</span>
-        </div>
         <div class="help-buttons">
-          <button data-act="spin">Spin</button>
-          <button data-act="history" class="secondary">History</button>
-          <button data-act="settings" class="secondary">Settings</button>
-          <button data-act="sound" class="secondary">Sound: off</button>
-          <button data-act="fullscreen" class="secondary">Full screen</button>
+          <button data-act="spin" title="Also Enter, joystick fire, or click the wheel. Hold to spin harder."><span class="label">Spin</span><kbd>Space</kbd></button>
+          <button data-act="history" class="secondary"><span class="label">History</span><kbd>H</kbd></button>
+          <button data-act="settings" class="secondary"><span class="label">Settings</span><kbd>S</kbd></button>
+          <button data-act="sound" class="secondary"><span class="label">Sound: off</span><kbd>U</kbd></button>
+          <button data-act="fullscreen" class="secondary"><span class="label">Full screen</span><kbd>F</kbd></button>
         </div>
       </div>`
     root.addEventListener('click', (e) => {
@@ -46,12 +39,12 @@ export class HelpOverlay {
   }
 
   setFullscreenLabel(on: boolean): void {
-    const b = this.root.querySelector<HTMLButtonElement>('[data-act=fullscreen]')
+    const b = this.root.querySelector<HTMLElement>('[data-act=fullscreen] .label')
     if (b) b.textContent = on ? 'Exit full screen' : 'Full screen'
   }
 
   setSoundLabel(on: boolean): void {
-    const b = this.root.querySelector<HTMLButtonElement>('[data-act=sound]')
+    const b = this.root.querySelector<HTMLElement>('[data-act=sound] .label')
     if (b) b.textContent = `Sound: ${on ? 'on' : 'off'}`
   }
 

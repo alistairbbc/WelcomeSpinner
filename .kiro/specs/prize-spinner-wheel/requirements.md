@@ -73,7 +73,7 @@ The Prize Spinner is a digital replacement for the physical prize wheel used at 
 5. THE Spinner SHALL cap the total number of Segments at 120 by reducing the logarithmic scale factor until the total fits.
 6. THE Spinner SHALL spread the Segments of each Prize evenly around the Wheel.
 7. WHERE the largest Segment count is at most half the total Segment count, THE Spinner SHALL place no two Segments of the same Prize next to each other, including across the wrap-around from the last Segment to the first.
-8. THE Spinner SHALL make the probability of a Prize winning proportional to its Segment count.
+8. THE Spinner SHALL make the probability of a Prize winning equal to its Chance Multiplier divided by the sum of all Chance Multipliers, independent of its Segment count.
 
 ### Requirement 4: Wheel display and idle rotation
 
@@ -116,7 +116,7 @@ The Prize Spinner is a digital replacement for the physical prize wheel used at 
 2. THE Spinner SHALL choose a Coast duration between 10 and 25 seconds.
 3. THE Spinner SHALL choose a Coast duration that is longer on average for a longer Hold Duration, using a minimum of 10 seconds for a Hold Duration of 0.3 seconds and a maximum of 25 seconds for a Hold Duration of 5 seconds.
 4. WHEN the Wheel speed reaches zero, THE Spinner SHALL change the Phase to Reveal.
-5. WHEN the Wheel stops, THE Spinner SHALL select the Active Segment as the winner.
+5. WHEN the user releases the Spin Button, THE Spinner SHALL choose the winning Prize at random with probability proportional to its Chance Multiplier, choose one of its Segments at random, and plan the Coast so the Wheel stops with the Pointer inside that Segment.
 6. IF the final Wheel angle places the Pointer within 5 percent of a Segment width from a Segment boundary, THEN THE Spinner SHALL move the final angle to the nearest point that is 5 percent of a Segment width inside that Segment.
 
 ### Requirement 7: Win reveal

@@ -14,7 +14,7 @@ A digital prize wheel for BBC Big Welcome events. It runs as a static web page (
 | Show help and buttons | Any other key, joystick button, moving the mouse, or click or tap the background (click again to hide it) |
 | Close history | Escape |
 
-Prizes, colours and chance multipliers are set in the settings dialog. Each prize gets `1 + round(log2(multiplier / smallest multiplier))` wheel segments, capped at 120 in total. The joystick rumbles as the pointer passes each segment and on a win. Settings and the last 10 wins are saved in the browser's local storage.
+Prizes, colours and chance multipliers are set in the settings dialog. The chance of winning is exact: a prize wins with probability multiplier ÷ sum of all multipliers, however many segments it has. The spin is planned to stop on a randomly chosen segment of the winning prize. For looks only, each prize gets `1 + round(log2(multiplier / smallest multiplier))` wheel segments, capped at 120 in total. The joystick rumbles as the pointer passes each segment and on a win. Settings and the last 10 wins are saved in the browser's local storage.
 
 ## Develop
 
