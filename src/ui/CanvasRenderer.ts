@@ -14,6 +14,8 @@ export interface RenderState {
   winnerIndex: number | null
   /** Seconds since the previous frame. */
   dt: number
+  /** Current wheel speed in radians per second. */
+  speed: number
 }
 
 const TWO_PI = Math.PI * 2
@@ -34,6 +36,33 @@ export class CanvasRenderer {
   private winnerSeg = 0
   private clock = 0
   private geom = { cx: 0, cy: 0, r: 0 }
+  /** 0 when the wheel is not spinning (arrow rests level), up to 1 while it is. */
+  private wobbleAmp = 0
+  /** Arrow colour (RGB), eased toward the colour of the Segment it points at. */
+  private arrow: [number, number, number] | null = null
+  private colorCache = new Map<string, [number, number, number]>()
+  private scratch: CanvasRenderingContext2D | null = null
+
+  private rgb(css: string): [number, number, number] {
+    const hit = this.colorCache.get(css)
+    if (hit) return hit
+    if (!this.scratch) this.scratch = document.createElement('canvas').getContext('2d')
+    let out: [number, number, number] = [136, 136, 136]
+    const c = this.scratch
+    if (c) {
+      c.fillStyle = '#888888'
+      c.fillStyle = css
+      const v = c.fillStyle
+      if (v.startsWith('#') && v.length === 7) {
+        out = [parseInt(v.slice(1, 3), 16), parseInt(v.slice(3, 5), 16), parseInt(v.slice(5, 7), 16)]
+      } else {
+        const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(v)
+        if (m) out = [Number(m[1]), Number(m[2]), Number(m[3])]
+      }
+    }
+    this.colorCache.set(css, out)
+    return out
+  }
 
   /** True when a screen point is on the wheel (including its rim). */
   isOnWheel(x: number, y: number): boolean {
@@ -99,6 +128,13 @@ export class CanvasRenderer {
       this.levels[i] = this.smooth(this.levels[i], target, rate, s.dt)
       if (this.levels[i] < 0.002) this.levels[i] = 0
     }
+    // Wobble only while the wheel is really spinning (not the slow idle turn).
+    const spinning = Math.min(1, Math.max(0, (s.speed - 0.5) / 2))
+    this.wobbleAmp = this.smooth(this.wobbleAmp, spinning, 4, s.dt)
+    if (this.wobbleAmp < 0.002) this.wobbleAmp = 0
+    const target = this.rgb(s.colors.get(s.layout[active].prizeId) ?? '#888888')
+    if (!this.arrow) this.arrow = [...target]
+    for (let k = 0; k < 3; k++) this.arrow[k] = this.smooth(this.arrow[k], target[k], 9, s.dt)
     if (s.winnerIndex !== null) this.winnerSeg = s.winnerIndex
     this.winnerLevel = this.smooth(this.winnerLevel, s.winnerIndex !== null ? 1 : 0, WINNER_RATE, s.dt)
     if (this.winnerLevel < 0.002) this.winnerLevel = 0
@@ -336,8 +372,8 @@ export class CanvasRenderer {
     const tipX = cx + R - R * 0.04
     const size = R * 0.12
     const backX = tipX + size * 1.4
-    // Small wobble (about 1.5 degrees) around the middle of the arrow's back edge.
-    const wobble = 0.026 * Math.sin(this.clock * 7) * (0.7 + 0.3 * Math.sin(this.clock * 2.3))
+    // Small, slow wobble (about 1.5 degrees) around the middle of the arrow's back edge.
+    const wobble = 0.026 * this.wobbleAmp * Math.sin(this.clock * 4.2) * (0.7 + 0.3 * Math.sin(this.clock * 1.7))
     const tip = tipX - backX
     ctx.save()
     ctx.translate(backX, cy)
@@ -357,10 +393,13 @@ export class CanvasRenderer {
     ctx.restore()
 
     // Body with a metallic gradient.
+    const base = this.arrow ?? [200, 200, 210]
+    const mix = (to: number, t: number): string =>
+      `rgb(${base.map((v) => Math.round(v + (to - v) * t)).join(',')})`
     const body = ctx.createLinearGradient(0, -size * 0.8, 0, size * 0.8)
-    body.addColorStop(0, '#ffffff')
-    body.addColorStop(0.45, '#e9ebf5')
-    body.addColorStop(1, '#8c91ab')
+    body.addColorStop(0, mix(255, 0.55))
+    body.addColorStop(0.45, mix(255, 0.1))
+    body.addColorStop(1, mix(0, 0.35))
     ctx.beginPath()
     ctx.moveTo(tip, 0)
     ctx.lineTo(0, -size * 0.8)
@@ -380,7 +419,7 @@ export class CanvasRenderer {
 
     ctx.lineJoin = 'round'
     ctx.lineWidth = 3
-    ctx.strokeStyle = '#d7263d'
+    ctx.strokeStyle = mix(0, 0.45)
     ctx.beginPath()
     ctx.moveTo(tip, 0)
     ctx.lineTo(0, -size * 0.8)

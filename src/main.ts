@@ -167,6 +167,7 @@ function frame(now: number): void {
       zoom: state.zoom,
       winnerIndex: winnerPrizeId ? state.winner : null,
       dt,
+      speed: state.speed,
     },
     confetti,
   )
