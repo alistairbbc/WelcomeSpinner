@@ -33,6 +33,13 @@ export class CanvasRenderer {
   private winnerLevel = 0
   private winnerSeg = 0
   private clock = 0
+  private geom = { cx: 0, cy: 0, r: 0 }
+
+  /** True when a screen point is on the wheel (including its rim). */
+  isOnWheel(x: number, y: number): boolean {
+    const { cx, cy, r } = this.geom
+    return Math.hypot(x - cx, y - cy) <= r
+  }
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext('2d')
@@ -81,6 +88,7 @@ export class CanvasRenderer {
     const cy = fullscreen ? H / 2 : (H - reserve) / 2
     const R = Math.max(50, Math.min(W / 2 - 60, (H - reserve) / 2 - 20))
     const w = TWO_PI / n
+    this.geom = { cx, cy, r: R + 14 }
 
     // Fade the Active Segment glow in and out.
     const active = segmentAtPointer(s.theta, n)

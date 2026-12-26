@@ -6,12 +6,12 @@ A digital prize wheel for BBC Big Welcome events. It runs as a static web page (
 
 | Action | Control |
 | --- | --- |
-| Spin (hold up to 5 s to spin harder) | Space, Enter, joystick button 0, or click the wheel |
+| Spin (hold up to 5 s to spin harder) | Space, Enter, joystick button 0, or click or tap the wheel |
 | Recent wins | H |
 | Settings | S |
 | Sound on/off (off by default) | U |
 | Full screen on/off | F |
-| Show help and buttons | Any other key, joystick button, or moving the mouse |
+| Show help and buttons | Any other key, joystick button, moving the mouse, or click or tap the background (click again to keep it up, and again to hide it) |
 | Close history | Escape |
 
 Prizes, colours and chance multipliers are set in the settings dialog. Each prize gets `1 + round(log2(multiplier / smallest multiplier))` wheel segments, capped at 120 in total. The joystick rumbles as the pointer passes each segment and on a win. Settings and the last 10 wins are saved in the browser's local storage.

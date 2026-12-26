@@ -5,6 +5,8 @@ export interface InputActions {
   openSettings(): void
   toggleSound(): void
   toggleFullscreen(): void
+  /** A click or tap on the background around the wheel. */
+  backgroundClick(): void
   escape(): void
   /** Any other key, mouse move or gamepad button. */
   showHelp(): void
@@ -23,6 +25,8 @@ export class InputRouter {
     private readonly actions: InputActions,
     /** True while the Settings Dialog is open: spin and history input is dropped. */
     private readonly isBlocked: () => boolean,
+    /** True when a screen point is on the wheel; clicks elsewhere do not spin. */
+    private readonly isOnWheel: (x: number, y: number) => boolean,
   ) {
     window.addEventListener('keydown', this.onKeyDown)
     window.addEventListener('keyup', this.onKeyUp)
@@ -87,6 +91,10 @@ export class InputRouter {
 
   private readonly onPointerDown = (e: PointerEvent): void => {
     if (this.isBlocked() || e.button !== 0) return
+    if (!this.isOnWheel(e.clientX, e.clientY)) {
+      this.actions.backgroundClick()
+      return
+    }
     this.pointerHeld = true
     this.actions.spinDown()
   }

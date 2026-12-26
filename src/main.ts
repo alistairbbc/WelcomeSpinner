@@ -110,11 +110,16 @@ new InputRouter(
     openSettings,
     toggleSound,
     toggleFullscreen,
+    backgroundClick: () => {
+      if (helpAllowed()) help.togglePinned()
+    },
     escape: () => historyPanel.hide(),
     showHelp,
     pointerMoved: () => help.pointerActivity(),
   },
   blocked,
+  // While zoomed in on a win, a click anywhere starts the next spin.
+  (x, y) => state.zoom > 0 || renderer.isOnWheel(x, y),
 )
 const gamepad = new GamepadPoller({ spinDown, spinUp, showHelp }, blocked)
 help.pointerActivity()
